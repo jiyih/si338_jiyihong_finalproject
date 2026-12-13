@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Original / unused files kept locally only (not part of the website)
+_original-heic-photos/
+_original-large-photos/
+_old-client-project/
+*.heic
+*.HEIC
+*.MOV
+
+# Uncompressed source video (the site uses playscape-web.mp4)
+images/noguchi/isamu-noguchi-playscape.mp4

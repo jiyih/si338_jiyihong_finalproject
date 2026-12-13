@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist | museum collective</title>
+    <meta name="description" content="museum collective: a personal record of the artists and museums I've visited.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <span class="home-link">Index</span>
+        <a class="site-title" href="index.html">museum collective</a>
+        <nav class="header-links" aria-label="Site">
+            <a href="top4.html">My top 4</a>
+            <a href="about.html">About me</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <!-- Lists are filled in by main.js from data.js -->
+        <nav class="sidebar" aria-label="Museums and artists">
+            <h2 class="visually-hidden">Museums</h2>
+            <ul data-museum-list></ul>
+            <h2 class="visually-hidden">Artists</h2>
+            <ul data-artist-list></ul>
+            <a class="floorplan-link" href="floorplan.html" data-floorplan-link>Floor Plan</a>
+        </nav>
+
+        <main id="main" class="content" tabindex="-1">
+            <!-- main.js fills both of these in based on ?id= in the URL -->
+            <div class="info" data-artist-info>
+                <noscript><p>This page needs JavaScript to show the artist. Try the <a href="index.html">index</a>.</p></noscript>
+            </div>
+            <section class="gallery" data-artist-gallery></section>
+        </main>
+    </div>
+</body>
+</html>

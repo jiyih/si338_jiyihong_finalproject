@@ -1,0 +1,731 @@
+/*
+museum collective - style.css
+Loaded after html5reset.css. Mobile first, with three layouts:
+  - Phone   (default, under 48em / 768px): everything in one column
+  - Tablet  (48em / 768px and up):  sidebar on the left, text above images
+  - Desktop (75em / 1200px and up): matches the 1440px Figma frame
+                                    (nav | images | text)
+
+Desktop measurements from Figma (1440px frame):
+  page padding 32px | nav 32-320 | images 320-920 (600px) | gap 60px |
+  text 980-1280 (300px) | empty 1280-1408
+  images start 96px from the top, text starts 240px from the top.
+  Above 1440px the whole page stays 1440px wide and centers.
+
+Citation: starter structure drafted with help from Claude (Anthropic).
+*/
+
+/* ---------- Variables ---------- */
+
+:root {
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --text: #000000;
+    --muted: #6B6B6B;      /* from Figma, 5.3:1 on white, passes WCAG AA */
+    --placeholder: #EEEEEE;
+    --page-max: 90rem;     /* 1440px */
+    --page-pad: 1.25rem;   /* 20px phone, 24px tablet, 32px desktop */
+    --image-gap: 0.5rem;   /* 8px phone, 15px tablet + desktop */
+}
+
+
+/* ---------- Base ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FFFFFF;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+h1,
+h2,
+p,
+blockquote {
+    margin: 0;
+    font-size: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover,
+a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+em,
+blockquote {
+    font-style: italic;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 0.5rem;
+    z-index: 100;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--text);
+    color: #FFFFFF;
+}
+
+.skip-link:focus {
+    top: 0.5rem;
+}
+
+
+/* ---------- Header ---------- */
+
+/* Phone: title on its own line, links below it */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--page-pad) var(--page-pad) 0;
+    font-size: 1rem;
+}
+
+.site-header .home-link {
+    justify-self: start;
+    font-weight: 500;
+}
+
+.site-header .site-title {
+    order: -1;
+    width: 100%;
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.header-links {
+    display: flex;
+    gap: 1.5rem;
+    white-space: nowrap;
+}
+
+
+/* ---------- Page layout ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 1.5rem var(--page-pad) 4rem;
+}
+
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    font-size: 1rem;
+}
+
+.sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-bottom: 1rem;   /* the 16px "Space" in Figma */
+}
+
+.floorplan-link {
+    font-size: 0.875rem;
+}
+
+
+/* ---------- Artist page: text ---------- */
+
+/* .content holds the text (.info) and images (.gallery).
+   The text comes first in the HTML so screen readers hear the h1 first;
+   grid-template-areas moves it to the right on desktop. */
+.content {
+    display: grid;
+    grid-template-areas:
+        "info"
+        "gallery";
+    gap: 2rem;
+}
+
+.info {
+    grid-area: info;
+    font-size: 0.875rem;   /* 14px */
+    line-height: 1.55;
+}
+
+.info h1 {
+    margin-bottom: 0.875rem;   /* 14px gap */
+    font-size: 0.9375rem;      /* 15px */
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.bio p,
+.bio blockquote {
+    margin-bottom: 0.875rem;
+}
+
+.bio > :last-child {
+    margin-bottom: 0;
+}
+
+.note {
+    margin-top: 0.875rem;
+    color: var(--muted);
+}
+
+.note a {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* "Works" block: 14px gap + 24px top padding, 4px between lines */
+.details {
+    margin-top: 0.875rem;
+    padding-top: 1.5rem;
+    line-height: 1.5;
+}
+
+.details h2 {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.works li {
+    margin-top: 0.25rem;
+}
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    font-size: 1rem;           /* 16px */
+    line-height: 1.5;
+}
+
+
+/* ---------- Artist page: images ---------- */
+
+.gallery {
+    grid-area: gallery;
+    display: flex;
+    flex-direction: column;
+    gap: var(--image-gap);
+    max-width: 37.5rem;        /* 600px, the Figma image width */
+}
+
+/* Images and videos with a ratio in data.js get cropped to that shape */
+.gallery img,
+.gallery video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    background-color: var(--placeholder);
+}
+
+.img-missing {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background-color: var(--placeholder);
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+
+/* ---------- Simple pages (index, about, top 4, floor plan) ---------- */
+
+.page h1 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.page p {
+    max-width: 34rem;
+    margin-bottom: 1rem;
+}
+
+.page-artists li {
+    margin-top: 0.25rem;
+}
+
+.page-artists a {
+    text-decoration: underline;
+}
+
+
+/* ---------- Tablet: 48em / 768px ---------- */
+
+@media (min-width: 48em) {
+    :root {
+        --page-pad: 1.5rem;
+        --image-gap: 0.9375rem;    /* 15px */
+    }
+
+    /* Sticky header: stays at the top while the images scroll.
+       It has no background (transparent), so the images show
+       through behind it as they scroll past. */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: start;
+        height: 6rem;              /* 96px */
+        background-color: transparent;
+        font-size: 1.125rem;       /* 18px */
+
+        /* "difference" subtracts the text color from whatever is behind
+           it. White text minus a white page = black; white text minus a
+           dark photo = white. So the header reads as black on the page
+           and flips to white (or an inverted color) over dark images. */
+        color: #FFFFFF;
+        mix-blend-mode: difference;
+    }
+
+    /* The focus outline needs the same trick, or it disappears */
+    .site-header a:focus-visible {
+        outline-color: #FFFFFF;
+    }
+
+    .site-header .site-title {
+        order: 0;
+        width: auto;
+        font-size: 1.25rem;        /* 20px */
+    }
+
+    .header-links {
+        justify-content: flex-end;
+        gap: 2rem;
+        padding-top: 0.1875rem;    /* sits 3px lower than the title */
+    }
+
+    .info {
+        max-width: 18.75rem;       /* 300px, the Figma text width */
+    }
+
+    .layout {
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 2rem;
+        padding-top: 0;            /* the 96px header already makes the gap */
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 6rem;                 /* just below the sticky header */
+        align-self: start;
+        font-size: 1.125rem;       /* 18px */
+    }
+
+    .sidebar ul {
+        display: block;
+    }
+}
+
+
+/* ---------- Desktop: 75em / 1200px (Figma frame) ---------- */
+
+@media (min-width: 75em) {
+    :root {
+        --page-pad: 2rem;          /* 32px */
+    }
+
+    .header-links {
+        gap: 3.5rem;               /* 56px between My top 4 and Floor Plan */
+    }
+
+    /* Columns are the Figma pixel widths written as fr, so at 1440px
+       they land on exactly 320 / 600 / 60 / 300 / 128px, and between
+       1200 and 1440px they shrink together in the same proportions. */
+    .layout {
+        grid-template-columns: minmax(0, 288fr) minmax(0, 1088fr);
+        gap: 0;
+        padding-top: 0;            /* 96px header = images at 96px */
+    }
+
+    /* Sticky top pushes the nav to 99px, where Dia Beacon is in Figma,
+       and keeps it there while the page scrolls */
+    .sidebar {
+        top: 6.1875rem;
+    }
+
+    .content {
+        grid-template-columns:
+            minmax(0, 600fr)
+            minmax(0, 60fr)
+            minmax(0, 300fr)
+            minmax(0, 128fr);
+        grid-template-areas: "gallery . info .";
+        gap: 0;
+    }
+
+    /* Bottom space lives on the gallery (not the page) so the sticky
+       text can stay put all the way to the end of the page */
+    .layout {
+        padding-bottom: 0;
+    }
+
+    .gallery {
+        max-width: none;
+        margin-bottom: 4rem;
+    }
+
+    /* Sticky: the text stays put while the images scroll past.
+       On a tall window it sits 240px from the top like Figma
+       (96px sticky top + 144px padding). On shorter windows the
+       padding shrinks so Previous / Next never go off screen.
+       39rem = the tallest artist text (about 600px) + a little room. */
+    .info {
+        position: sticky;
+        top: 6rem;                 /* 96px, level with the first image */
+        align-self: start;
+        max-width: none;
+        padding-top: clamp(0rem, calc(100vh - 6rem - 39rem), 9rem);
+    }
+
+    .pager {
+        margin-top: 7.25rem;       /* Previous / Next at 768px */
+    }
+}
+
+/* Very short windows (under 720px tall): the text can't fit even with
+   no padding, so it sticks right under the header and scrolls on its own */
+@media (min-width: 75em) and (max-height: 45rem) {
+    .info {
+        top: 6rem;                 /* just below the sticky header */
+        max-height: calc(100vh - 7rem);
+        overflow-y: auto;
+        padding: 0 0.25rem;        /* room for the focus outline */
+    }
+}
+
+
+/* =========================================================
+   Floor plan page (floorplan.html)
+   Figma frame "05 - Floor Plan": a 900 x 1100px plan,
+   40px from the left and 160px from the top at 1440px.
+
+   Phone: the rooms show as a simple list (the map would be too small
+          to read). Tablet + desktop: the map, scaled to fit.
+   ========================================================= */
+
+:root {
+    --plan-ink: #111111;
+    --plan-muted: #5C5C5C;     /* 6.7:1 on white */
+    --plan-selected: #FFD84D;
+    --plan-mono: "Space Mono", "Courier New", monospace;
+}
+
+.floorplan-layout {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 2rem var(--page-pad) 4rem;
+}
+
+.floorplan {
+    position: relative;
+    max-width: 56.25rem;       /* 900px */
+}
+
+/* ----- Phone: list of rooms ----- */
+
+.rooms {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.room {
+    position: relative;
+    display: block;
+    min-height: 5rem;
+    padding: 1rem;
+    border: 2px solid var(--plan-ink);
+    color: var(--plan-ink);
+    text-decoration: none;
+}
+
+.room-number {
+    display: block;
+    color: var(--plan-muted);
+    font-family: var(--plan-mono);
+    font-size: 0.75rem;        /* 12px */
+    line-height: 1.125rem;
+}
+
+.room-name {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 1.25rem;        /* 20px */
+    line-height: 1.5rem;
+}
+
+.room-selected {
+    display: none;
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    font-family: var(--plan-mono);
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+}
+
+/* Hover / keyboard focus = "selected". Only rooms with a page
+   (an href) react, since the others aren't links yet. */
+.room:hover {
+    text-decoration: none;     /* overrides the site-wide a:hover underline */
+}
+
+.room[href] {
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.room[href]:hover,
+.room[href]:focus-visible {
+    background-color: var(--plan-selected);
+    text-decoration: none;
+}
+
+.room[href]:hover .room-number,
+.room[href]:focus-visible .room-number {
+    color: var(--plan-ink);
+}
+
+.room[href]:hover .room-selected,
+.room[href]:focus-visible .room-selected {
+    display: block;
+}
+
+.room[href]:focus-visible {
+    outline: 3px solid var(--plan-ink);
+    outline-offset: -8px;
+}
+
+/* Walls, doors etc. only make sense on the map */
+.plan-details {
+    display: none;
+}
+
+
+/* ----- Tablet + desktop: the map ----- */
+
+@media (min-width: 48em) {
+    /* The plan is sized from the window height so the whole thing fits
+       without scrolling: (window height - header and spacing) x 900/1100
+       gives the width. It never gets bigger than the 900px Figma size,
+       never smaller than 400px, and is centered. */
+    .floorplan {
+        width: clamp(25rem, calc((100vh - 9rem) * 900 / 1100), 56.25rem);
+        width: clamp(25rem, calc((100svh - 9rem) * 900 / 1100), 56.25rem);
+        max-width: 100%;
+        margin: 0 auto;
+        aspect-ratio: 900 / 1100;
+        container-type: inline-size;  /* lets the text below use cqi units */
+    }
+
+    /* Text scales with the plan (1cqi = 1% of the plan's width), so a
+       smaller plan gets smaller labels that still fit their rooms.
+       Each size is the Figma px size at 900px wide, with a readable minimum. */
+    .room {
+        padding: clamp(0.5rem, 1.778cqi, 1rem);              /* 16px */
+    }
+
+    .room-number,
+    .room-selected {
+        font-size: clamp(0.5625rem, 1.333cqi, 0.75rem);    /* 12px, min 9px */
+        line-height: 1.5;
+    }
+
+    .room-name {
+        font-size: clamp(0.8125rem, 2.222cqi, 1.25rem);    /* 20px, min 13px */
+        line-height: 1.2;
+    }
+
+    .room-selected {
+        left: clamp(0.5rem, 1.778cqi, 1rem);
+        bottom: clamp(0.5rem, 1.778cqi, 1rem);
+    }
+
+    /* Outer wall, 4px, drawn on top of everything */
+    .floorplan::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        border: 4px solid var(--plan-ink);
+        pointer-events: none;
+    }
+
+    .rooms {
+        display: block;
+    }
+
+    /* Every room, door and label is placed from its Figma pixel
+       position (--x, --y) and size (--w, --h) on the 900 x 1100 plan */
+    .room,
+    .plan-details > * {
+        position: absolute;
+        left: calc(var(--x) / 900 * 100%);
+        top: calc(var(--y) / 1100 * 100%);
+        width: calc(var(--w) / 900 * 100%);
+        height: calc(var(--h) / 1100 * 100%);
+    }
+
+    /* Walls: 1px inside + 1px outside each room, so where two rooms
+       touch they make one 2px wall, like the Figma plan */
+    .room,
+    .stairs {
+        z-index: 1;
+        min-height: 0;
+        border: 0;
+        box-shadow:
+            0 0 0 1px var(--plan-ink),
+            inset 0 0 0 1px var(--plan-ink);
+    }
+
+    .plan-details {
+        display: block;
+    }
+
+    /* On the map the lobby shows just "LOBBY"; "About me" stays
+       in the link text for screen readers */
+    .room-name--list-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    /* Doors are white gaps painted over the walls */
+    .door {
+        z-index: 4;
+        background-color: #FFFFFF;
+    }
+
+    .you-are-here {
+        z-index: 2;
+        height: auto;
+        aspect-ratio: 1;           /* always a circle */
+        border-radius: 50%;
+        background-color: #E0301E;
+    }
+
+    .you-are-here-label {
+        z-index: 2;
+        font-size: clamp(0.625rem, 1.444cqi, 0.8125rem);   /* 13px */
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .entrance {
+        font-family: var(--plan-mono);
+        font-size: clamp(0.5625rem, 1.222cqi, 0.6875rem);  /* 11px */
+        white-space: nowrap;
+    }
+
+    /* Guggenheim: round building with a dashed ramp, label centered */
+    .room--round {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .room--round::before,
+    .room--round::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+    .room--round::before {
+        width: 76.19%;             /* 320px of 420px */
+        border: 2px solid var(--plan-ink);
+        background-color: #FFFFFF;
+    }
+
+    .room--round::after {
+        width: 47.62%;             /* 200px of 420px */
+        border: 1px dashed var(--plan-ink);
+    }
+
+    .room--round .room-number,
+    .room--round .room-name {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Selected Guggenheim: the round building turns yellow */
+    .room--round[href]:hover::before,
+    .room--round[href]:focus-visible::before {
+        background-color: var(--plan-selected);
+    }
+
+    .room--round[href]:hover,
+    .room--round[href]:focus-visible {
+        background-color: transparent;
+    }
+
+    .room--round .room-selected {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Spacing the plan's size calculation assumes (the 9rem above):
+   the 96px header above the plan, entrance label + 1.5rem below */
+@media (min-width: 48em) {
+    .floorplan-layout {
+        padding-top: 0;
+        padding-bottom: 1.5rem;
+    }
+}
